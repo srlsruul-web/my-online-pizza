@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Миний камер</title>
+</head>
+<body>
+<h1>📷 Миний камер</h1>
+<video id="cam" autoplay playsinline width="100%"></video>
+<br><br>
+<button onclick="startCam()">Камер нээх</button>
+<button onclick="takePhoto()">Зураг авах</button>
+<br><br>
+<canvas id="photo"></canvas>
+
+<script>
+async function startCam() {
+ try {
+  const stream = await navigator.mediaDevices.getUserMedia({
+   video: { facingMode: "user" }
+  });
+  document.getElementById("cam").srcObject = stream;
+ } catch(e) {
+  alert("Камерын зөвшөөрөл өгнө үү");
+ }
+}
+function takePhoto() {
+ const v = document.getElementById("cam");
+ const c = document.getElementById("photo");
+ c.width = v.videoWidth;
+ c.height = v.videoHeight;
+ c.getContext("2d").drawImage(v,0,0);
+}
+</script>
+</body>
+</html>
